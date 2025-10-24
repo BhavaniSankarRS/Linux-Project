@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eco Metrics</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="navbar">
+        <h1>🌿 Eco Metrics</h1>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">Dashboard</a>
+            <a href="#">About</a>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <div class="glass-card">
+            <h2>Environmental Impact Analyzer</h2>
+            <p>Enter your text or description to analyze its eco impact score.</p>
+            <textarea id="inputText" placeholder="Type something..."></textarea>
+            <div class="button-group">
+                <button class="analyze-btn" onclick="analyze()">Analyze</button>
+                <button class="clear-btn" onclick="clearText()">Clear</button>
+            </div>
+            <div id="result" class="result-box"></div>
+        </div>
+
+        <div class="features">
+            <div class="feature-card">
+                <h3>💧 Water Usage</h3>
+                <p>Estimate the environmental water impact of products.</p>
+            </div>
+            <div class="feature-card">
+                <h3>🌞 Carbon Tracker</h3>
+                <p>Understand and compare your carbon footprint efficiently.</p>
+            </div>
+            <div class="feature-card">
+                <h3>🌱 Sustainability Index</h3>
+                <p>Get instant insights into your eco-friendly habits.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Made with 💚 by Eco Metrics | 2025</p>
+    </footer>
+
+    <script>
+        async function analyze() {
+            const text = document.getElementById("inputText").value.trim();
+            if (!text) {
+                alert("Please enter some text!");
+                return;
+            }
+
+            document.getElementById("result").innerHTML = "⏳ Analyzing...";
+            const response = await fetch("/api/analyze", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ text }),
+            });
+
+            const data = await response.json();
+            document.getElementById("result").innerHTML = `
+                <h3>${data.result}</h3>
+                <p class="tip">${data.tip}</p>
+            `;
+        }
+
+        function clearText() {
+            document.getElementById("inputText").value = "";
+            document.getElementById("result").innerHTML = "";
+        }
+    </script>
+
+</body>
+</html>
